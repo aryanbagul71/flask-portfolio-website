@@ -1,0 +1,193 @@
+/* ---
+   Custom Stylesheet for the Portfolio
+   --- */
+
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+/* --- NEW: Professional Light Theme Color Palette --- */
+:root {
+    --bg-color: #F7FAFC;           /* Very Light Gray Background */
+    --card-bg-color: #FFFFFF;      /* White for Cards */
+    --border-color: #E2E8F0;       /* Light Gray for Borders */
+    --accent-color: #3182CE;        /* Professional Blue */
+    --text-color: #4A5568;         /* Dark Grayish-Blue for Text */
+    --header-text-color: #1A202C;   /* Very Dark Blue/Black for Headers */
+    --border-radius: 12px;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Softer shadow for light theme */
+}
+
+/* --- Base Styles --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.7;
+}
+
+/* --- Animations --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Apply fade-in animation to sections */
+section {
+    animation: fadeIn 0.8s ease-out forwards;
+}
+
+/* --- Header & Navigation --- */
+header {
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+}
+
+header nav a {
+    position: relative;
+    transition: color 0.3s ease;
+    color: var(--text-color);
+}
+
+header nav a:hover {
+    color: var(--accent-color);
+}
+
+header nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 50%;
+    background-color: var(--accent-color);
+    transition: all 0.3s ease-out;
+    transform: translateX(-50%);
+}
+
+header nav a:hover::after {
+    width: 100%;
+}
+
+/* --- Hero Section Specific Styles --- */
+#home h1 {
+    color: var(--header-text-color);
+    text-shadow: none; /* Removed glow for better readability on light bg */
+}
+
+#home h2 {
+    color: var(--accent-color);
+}
+
+
+/* --- Section Titles --- */
+.section-title {
+    color: var(--header-text-color);
+    text-shadow: none;
+    font-weight: 700;
+    margin-bottom: 3rem;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    width: 60%;
+    height: 4px;
+    background: var(--accent-color);
+    bottom: -10px;
+    left: 20%;
+    border-radius: 2px;
+}
+
+/* --- Card Styling --- */
+.card {
+    background-color: var(--card-bg-color);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s ease, box-shadow 0.4s ease;
+}
+
+.card h3 {
+    color: var(--header-text-color);
+}
+.card p {
+    color: var(--text-color);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Skill Tags --- */
+.skill-tag {
+    background-color: #EBF8FF; /* Light blue background */
+    color: var(--accent-color);
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: background-color 0.3s;
+}
+
+.skill-tag:hover {
+    background-color: #BEE3F8; /* Darker blue on hover */
+}
+
+/* --- Button Styling --- */
+.btn-primary {
+    background-color: var(--accent-color);
+    color: #FFFFFF;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 1rem 2rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(49, 130, 206, 0.2);
+    border: none;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(49, 130, 206, 0.3);
+}
+
+/* --- Form Styling --- */
+form label {
+    color: var(--header-text-color);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+input, textarea {
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    --tw-ring-offset-color: var(--bg-color);
+    --tw-ring-color: var(--accent-color);
+}
+
+/* --- Flash Messages --- */
+.flash-success {
+    background-color: #38A169; /* Green */
+    color: white;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+.flash-error {
+    background-color: #E53E3E; /* Red */
+    color: white;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
